@@ -10,7 +10,7 @@ export const initialPandalInfo: PandalInfo = {
   address: 'Yoga Kalyan Kendra (Old Junior Club), Ordnance Factory Estate, Muradnagar, Distt. Ghaziabad - 201206 (U.P.)',
   timings: 'Oct 16–21, 2026 (Shashthi to Dashami). Inauguration on 16 Oct at 8:30 PM. Daily: Puja from the morning (Shashthi 7:00 AM, Saptami 8:00 AM, Ashtami 8:00 AM, Navami 6:30 AM, Dashami 8:00 AM), Pushpanjali in the morning, Sandhya Aarti at 7:30 PM. Sandhi Puja on 19 Oct at 7:26 AM. Cultural programmes in the evening.',
   email: 'contact@agamanipuja.org',
-  phone: '9837477088, 7017439446 (Saurabh Acharya, President) / 9058704347 (N. N. Mandal, Secretary)',
+  phone: '',
   year: '2026',
 };
 
@@ -575,7 +575,7 @@ export const initialOrganisers: Organiser[] = [
     bioEnglish: 'Leading the 79th year of the Durga Puja celebrations at Ordnance Factory Estate, Muradnagar.',
     bioHindi: 'मुरादनगर ऑर्डनेंस फैक्ट्री एस्टेट में 79वें वर्ष के दुर्गोत्सव का नेतृत्व।',
     photoUrl: '',
-    contact: '9837477088, 7017439446',
+    contact: '',
   },
   {
     id: 'org-2',
@@ -589,7 +589,7 @@ export const initialOrganisers: Organiser[] = [
     bioEnglish: 'Handles overall organisation and coordination, from Durga Puja through to Satyanarayan Puja.',
     bioHindi: 'दुर्गा पूजा से सत्यनारायण पूजा तक पूरे आयोजन और समन्वय के प्रभारी।',
     photoUrl: '',
-    contact: '9058704347',
+    contact: '',
   },
 ];
 

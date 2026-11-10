@@ -25,6 +25,12 @@ const OrganiserAvatar: React.FC<{ organiser: Organiser }> = ({ organiser }) => {
   );
 };
 
+const looksLikePhoneNumber = (value?: string) => {
+  if (!value) return false;
+  const digitsOnly = value.replace(/\D/g, '');
+  return digitsOnly.length >= 8 && digitsOnly.length <= 15 && /\d/.test(value);
+};
+
 export const OrganisersSection: React.FC<OrganisersSectionProps> = ({ organisers, language }) => {
   const t = translations[language];
 
@@ -68,6 +74,9 @@ export const OrganisersSection: React.FC<OrganisersSectionProps> = ({ organisers
                 ? org.bioHindi
                 : org.bioEnglish;
 
+            const contactValue = org.contact?.trim();
+            const shouldRenderContact = !!contactValue && !looksLikePhoneNumber(contactValue);
+
             return (
               <div
                 key={org.id}
@@ -93,18 +102,16 @@ export const OrganisersSection: React.FC<OrganisersSectionProps> = ({ organisers
                 </div>
 
                 {/* Contact Email */}
-                <div className="mt-5 pt-3.5 border-t border-[#F2EEE4] flex items-center gap-1.5 text-[11px] text-[#78716C] font-mono min-h-9">
-                  {org.contact && (
-                    <>
-                      {org.contact.includes('@') ? (
-                        <Mail className="w-3.5 h-3.5 text-[#991B1B] shrink-0" />
-                      ) : (
-                        <Phone className="w-3.5 h-3.5 text-[#991B1B] shrink-0" />
-                      )}
-                      <span className="truncate">{org.contact}</span>
-                    </>
-                  )}
-                </div>
+                {shouldRenderContact && (
+                  <div className="mt-5 pt-3.5 border-t border-[#F2EEE4] flex items-center gap-1.5 text-[11px] text-[#78716C] font-mono min-h-9">
+                    {contactValue.includes('@') ? (
+                      <Mail className="w-3.5 h-3.5 text-[#991B1B] shrink-0" />
+                    ) : (
+                      <Phone className="w-3.5 h-3.5 text-[#991B1B] shrink-0" />
+                    )}
+                    <span className="truncate">{contactValue}</span>
+                  </div>
+                )}
               </div>
             );
           })}

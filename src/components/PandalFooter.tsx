@@ -10,8 +10,15 @@ interface PandalFooterProps {
   language: Language;
 }
 
+const looksLikePhoneNumber = (value?: string) => {
+  if (!value) return false;
+  const digitsOnly = value.replace(/\D/g, '');
+  return digitsOnly.length >= 8 && digitsOnly.length <= 15 && /\d/.test(value);
+};
+
 export const PandalFooter: React.FC<PandalFooterProps> = ({ info, language }) => {
   const t = translations[language];
+  const showPhone = !!info.phone?.trim() && !looksLikePhoneNumber(info.phone);
 
   // Write to Us Contact Form State
   const [isWriteModalOpen, setIsWriteModalOpen] = useState(false);
@@ -126,10 +133,12 @@ export const PandalFooter: React.FC<PandalFooterProps> = ({ info, language }) =>
                     </button>
                   </div>
 
-                  <div className="flex items-center gap-2">
-                    <Phone className="w-4 h-4 text-[#B91C1C] shrink-0" />
-                    <span>{info.phone}</span>
-                  </div>
+                  {showPhone && (
+                    <div className="flex items-center gap-2">
+                      <Phone className="w-4 h-4 text-[#B91C1C] shrink-0" />
+                      <span>{info.phone}</span>
+                    </div>
+                  )}
                 </div>
               </div>
 

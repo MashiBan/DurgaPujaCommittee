@@ -377,7 +377,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({
         id: `test-${Date.now()}`,
         name: 'Puja Admin Test',
         email: AUTHORIZED_ADMIN_EMAIL,
-        phone: '+91 98765 43210',
+        phone: '',
         subject: 'EmailJS Configuration Verification',
         message: 'This is a test notification confirming that EmailJS is sending messages directly to ' + AUTHORIZED_ADMIN_EMAIL,
         createdAt: new Date().toISOString(),
